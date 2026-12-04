@@ -1,13 +1,28 @@
-import React, { createContext } from 'react'
+import React, { createContext, useState } from 'react'
 
 export const auth = createContext()
 
-const AuthContext = ({children}) => {
+export const AuthProvider = ({children}) => {
+
+  const [registeredUsers, setRegisteredUsers] = useState(
+    JSON.parse(localStorage.getItem("registeredUsers")) || []
+    );
+  const [loggedInUser, setLoggedInUser] = useState(
+    JSON.parse(localStorage.getItem("loggedinUser"))
+    );
+  
+
   return (
-    <auth.Provider>
+    <auth.Provider
+    value={{
+        registeredUsers,
+        setRegisteredUsers,
+        loggedInUser,
+        setLoggedInUser,
+      }}>
         {children} 
     </auth.Provider>
   )
 }
 
-export default AuthContext
+export default AuthProvider
